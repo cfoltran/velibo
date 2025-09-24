@@ -58,8 +58,8 @@ struct StationDetailView: View {
                             .padding()
                     } else {
                         let sortedBikes = station.bikes.sorted { bike1, bike2 in
-                            let position1 = Int(bike1.dockPosition) ?? 0
-                            let position2 = Int(bike2.dockPosition) ?? 0
+                            let position1 = Int(bike1.dockPosition ?? "0") ?? 0
+                            let position2 = Int(bike2.dockPosition ?? "0") ?? 0
                             return position1 < position2
                         }
                         
@@ -119,7 +119,7 @@ struct BikeRowView: View {
                     .font(.caption)
                     .fontWeight(.medium)
                 
-                Text("Dock: \(bike.dockPosition)")
+                Text("Dock: \(bike.dockPosition ?? "-")")
                     .font(.caption2)
                     .foregroundColor(.secondary)
                 
