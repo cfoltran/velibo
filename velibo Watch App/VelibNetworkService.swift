@@ -24,7 +24,7 @@ class VelibNetworkService: ObservableObject {
         }
         
         guard let url = URL(string: APIConfig.baseURL) else {
-            errorMessage = "URL invalide"
+        errorMessage = "Invalid URL"
             return nil
         }
         
@@ -50,7 +50,7 @@ class VelibNetworkService: ObservableObject {
             
             if let httpResponse = response as? HTTPURLResponse {
                 guard 200...299 ~= httpResponse.statusCode else {
-                    errorMessage = "Erreur serveur: \(httpResponse.statusCode)"
+                    errorMessage = "Server error: \(httpResponse.statusCode)"
                     return nil
                 }
             }
@@ -77,16 +77,16 @@ class VelibNetworkService: ObservableObject {
                 )
                 
             } catch {
-                print("❌ Erreur de décodage JSON dans getStationInfo: \(error)")
+                print("❌ JSON decoding error in getStationInfo: \(error)")
                 if let jsonString = String(data: data, encoding: .utf8) {
-                    print("📄 JSON reçu: \(jsonString.prefix(1000))")
+                    print("📄 Received JSON: \(jsonString.prefix(1000))")
                 }
-                errorMessage = "Erreur de décodage: \(error.localizedDescription)"
+                errorMessage = "Decoding error: \(error.localizedDescription)"
                 return nil
             }
             
         } catch {
-            errorMessage = "Erreur: \(error.localizedDescription)"
+            errorMessage = "Error: \(error.localizedDescription)"
             return nil
         }
     }
@@ -100,7 +100,7 @@ class VelibNetworkService: ObservableObject {
         }
         
         guard let url = URL(string: APIConfig.baseURL) else {
-            errorMessage = "URL invalide"
+        errorMessage = "Invalid URL"
             return nil
         }
         
@@ -109,9 +109,6 @@ class VelibNetworkService: ObservableObject {
         
         request.setValue("*/*", forHTTPHeaderField: "accept")
         request.setValue("application/json", forHTTPHeaderField: "content-type")
-        request.setValue("Velib/1623 CFNetwork/3860.100.1 Darwin/25.0.0", forHTTPHeaderField: "user-agent")
-        request.setValue("en-GB,en;q=0.9", forHTTPHeaderField: "accept-language")
-        request.setValue("u=3", forHTTPHeaderField: "priority")
         
         let cookies = [
             "BEARER=\(APIConfig.bearerToken)"
@@ -130,7 +127,7 @@ class VelibNetworkService: ObservableObject {
             
             if let httpResponse = response as? HTTPURLResponse {
                 guard 200...299 ~= httpResponse.statusCode else {
-                    errorMessage = "Erreur serveur: \(httpResponse.statusCode)"
+                    errorMessage = "Server error: \(httpResponse.statusCode)"
                     return nil
                 }
             }
@@ -139,12 +136,12 @@ class VelibNetworkService: ObservableObject {
                 let apiResponses = try JSONDecoder().decode([VelibAPIResponse].self, from: data)
                 return apiResponses.first
             } catch {
-                print("❌ Error JSON decoding: \(error)")
+                print("❌ JSON decoding error: \(error)")
                 return nil
             }
             
         } catch {
-            errorMessage = "Erreur: \(error.localizedDescription)"
+            errorMessage = "Error: \(error.localizedDescription)"
             return nil
         }
     }
