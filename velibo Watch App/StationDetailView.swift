@@ -19,7 +19,7 @@ struct StationDetailView: View {
                 if isLoading {
                     VStack {
                         ProgressView()
-                        Text("Chargement...")
+                        Text("Loading...")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -36,7 +36,7 @@ struct StationDetailView: View {
                             .foregroundColor(.secondary)
                         
                         HStack {
-                            Text("\(station.nbBike + station.nbEbike) vélos")
+                            Text("\(station.nbBike + station.nbEbike) bikes")
                                 .font(.caption)
                                 .foregroundColor(.blue)
                             
@@ -52,15 +52,21 @@ struct StationDetailView: View {
                     Divider()
                     
                     if station.bikes.isEmpty {
-                        Text("Aucun vélo disponible")
+                        Text("No bikes available")
                             .font(.caption)
                             .foregroundColor(.secondary)
                             .padding()
                     } else {
-                        ForEach(Array(station.bikes.enumerated()), id: \.offset) { index, bike in
+                        let sortedBikes = station.bikes.sorted { bike1, bike2 in
+                            let position1 = Int(bike1.dockPosition) ?? 0
+                            let position2 = Int(bike2.dockPosition) ?? 0
+                            return position1 < position2
+                        }
+                        
+                        ForEach(Array(sortedBikes.enumerated()), id: \.offset) { index, bike in
                             BikeRowView(bike: bike)
                             
-                            if index < station.bikes.count - 1 {
+                            if index < sortedBikes.count - 1 {
                                 Divider()
                             }
                         }
@@ -71,7 +77,7 @@ struct StationDetailView: View {
                             .font(.title2)
                             .foregroundColor(.orange)
                         
-                        Text("Erreur de chargement")
+                        Text("Loading error")
                             .font(.caption)
                             .foregroundColor(.secondary)
                         
@@ -109,21 +115,25 @@ struct BikeRowView: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Vélo \(bike.bikeName)")
+                Text("Bike \(bike.bikeName)")
                     .font(.caption)
                     .fontWeight(.medium)
+                
+                Text("Dock: \(bike.dockPosition)")
+                    .font(.caption2)
+                    .foregroundColor(.secondary)
                 
                 HStack(spacing: 4) {
                     Image(systemName: bike.bikeElectric == "yes" ? "bolt.fill" : "bicycle")
                         .font(.caption2)
                         .foregroundColor(bike.bikeElectric == "yes" ? .yellow : .blue)
                     
-                    Text(bike.bikeElectric == "yes" ? "Électrique" : "Mécanique")
+                    Text(bike.bikeElectric == "yes" ? "Electric" : "Mechanical")
                         .font(.caption2)
                         .foregroundColor(.secondary)
                 }
                 
-                Text("Statut: \(bike.bikeStatus)")
+                Text("Status: \(bike.bikeStatus)")
                     .font(.caption2)
                     .foregroundColor(bike.bikeStatus == "disponible" ? .green : .orange)
             }
@@ -137,7 +147,7 @@ struct BikeRowView: View {
                     .font(.caption2)
                     .foregroundColor(.secondary)
                 
-                Text("(\(bike.numberOfRates) avis)")
+                Text("(\(bike.numberOfRates) reviews)")
                     .font(.caption2)
                     .foregroundColor(.secondary)
             }
