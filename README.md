@@ -1,3 +1,6 @@
+
+<video src="https://github.com/user-attachments/assets/748f5b42-e7a8-4a26-adc9-287ac0fb5aaf" height="300"></video>
+
 # Vélib Stations Watch App
 
 Cette application Apple Watch vous permet de consulter les notes des stations Vélib de vos stations préférées.
